@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi, mon amour</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Caveat:wght@500;700&display=swap');
+
+  :root{
+    --plum: #4a2338;
+    --rose: #d98a9c;
+    --blush: #f6e3e0;
+    --paper: #fdf6f2;
+    --gold: #c99a5b;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background: radial-gradient(circle at 50% 0%, #6b3350 0%, var(--plum) 55%, #35172a 100%);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--blush);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 16px;
+    overflow-x:hidden;
+  }
+
+  .stage{
+    max-width: 480px;
+    width:100%;
+    text-align:center;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--rose);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  h1{
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    font-weight:600;
+    margin: 0 0 8px;
+    line-height: 1.15;
+  }
+
+  .sub{
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #e9c9c2;
+    margin-bottom: 40px;
+  }
+
+  /* Bouton scellé façon cire */
+  .seal-wrap{
+    display:flex;
+    justify-content:center;
+    margin: 20px 0 8px;
+  }
+
+  #openBtn{
+    position:relative;
+    width: 168px;
+    height: 168px;
+    border: none;
+    cursor:pointer;
+    background: radial-gradient(circle at 35% 25%, #e0728a, var(--rose) 45%, #a94f66 100%);
+    clip-path: path('M84,25.2 C58.8,0 0,0 0,58.8 C0,109.2 42,134.4 84,168 C126,134.4 168,109.2 168,58.8 C168,0 109.2,0 84,25.2 Z');
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.4));
+    color: var(--paper);
+    font-family:'Caveat', cursive;
+    font-size: 1.35rem;
+    font-weight:700;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    padding-bottom: 30px;
+    transition: transform .25s ease, filter .25s ease;
+  }
+
+  #openBtn:hover{
+    transform: scale(1.05) rotate(-1deg);
+  }
+
+  #openBtn:active{
+    transform: scale(0.96);
+  }
+
+  .hint{
+    font-family:'Caveat', cursive;
+    font-size:1.15rem;
+    color: rgba(246,227,224,0.65);
+    margin-top: 18px;
+  }
+
+  /* Reveal */
+  #reveal{
+    margin-top: 46px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition: opacity .8s ease, max-height 1.2s ease;
+  }
+
+  #reveal.show{
+    opacity:1;
+    max-height: 2000px;
+  }
+
+  .reveal-title{
+    font-size: clamp(1.8rem, 6vw, 2.3rem);
+    font-weight:600;
+    margin: 0 0 6px;
+  }
+
+  .reveal-sub{
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--rose);
+    margin-bottom: 28px;
+  }
+
+  .gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap: 22px;
+    padding-bottom: 10px;
+  }
+
+  .polaroid{
+    background: var(--paper);
+    padding: 14px 14px 34px;
+    width: 220px;
+    box-shadow: 0 14px 26px rgba(0,0,0,0.4);
+    transform: rotate(var(--r,0deg));
+    transition: transform .3s ease;
+  }
+
+  .polaroid:nth-child(1){ --r:-4deg; }
+  .polaroid:nth-child(2){ --r:3deg; }
+  .polaroid:nth-child(3){ --r:-2deg; }
+  .polaroid:nth-child(4){ --r:4deg; }
+
+  .polaroid:hover{ transform: rotate(0deg) scale(1.04); }
+
+  .polaroid img{
+    width:100%;
+    height: 220px;
+    object-fit: cover;
+    display:block;
+    background: #e5d3ce;
+  }
+
+  .polaroid figcaption{
+    font-family:'Caveat', cursive;
+    color: var(--plum);
+    font-size: 1.05rem;
+    text-align:center;
+    padding-top: 10px;
+  }
+
+  .signature{
+    margin-top: 34px;
+    font-family:'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--rose);
+  }
+
+  footer{
+    margin-top: 56px;
+    font-size: 0.8rem;
+    color: rgba(246,227,224,0.35);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage">
+    <div class="eyebrow">un petit quelque chose</div>
+    <h1>Pour toi, Laura</h1>
+    <p class="sub">avant d'ouvrir, prends une grande respiration 🤍</p>
+
+    <div class="seal-wrap">
+      <button id="openBtn">Ouvre-moi<br>mon amour</button>
+    </div>
+    <p class="hint">(clique sur le cœur)</p>
+
+    <div id="reveal">
+      <p class="reveal-title">Voici nos premières photos ensemble</p>
+      <p class="reveal-sub">voilà les photos que j'aime le plus de nous</p>
+
+      <div class="gallery">
+        <figure class="polaroid">
+          <img src="photos/photo1.jpg" alt="Nous deux, souvenir 1">
+          <figcaption>je t'aime</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <img src="photos/photo2.jpg" alt="Nous deux, souvenir 2">
+          <figcaption>la plus belle</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <img src="photos/photo3.jpg" alt="Nous deux, souvenir 3">
+          <figcaption>j'adore ton sourire</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <img src="photos/photo4.jpg" alt="Nous deux, souvenir 4">
+          <figcaption>mon préféré</figcaption>
+        </figure>
+      </div>
+
+      <p class="signature">— sache que je t'aime de tout mon cœur, Laura</p>
+    </div>
+  </div>
+
+<script>
+  const btn = document.getElementById('openBtn');
+  const reveal = document.getElementById('reveal');
+  btn.addEventListener('click', () => {
+    reveal.classList.add('show');
+    reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    btn.style.cursor = 'default';
+  });
+</script>
+
+</body>
+</html>
